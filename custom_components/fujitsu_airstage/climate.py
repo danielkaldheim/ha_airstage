@@ -360,8 +360,7 @@ class AirstageAC(AirstageAcEntity, ClimateEntity):
             if self._ac.get_economy_mode() != (is_eco):
                 tg.create_task(self._ac.set_economy_mode(is_eco))
 
-            # support incoming MINIMUM_HEAT requests for legacy scripts (not sure if HA has guardrails for this though)
-            is_min_heat = preset_mode == PRESET_AWAY or preset_mode == MINIMUM_HEAT
+            is_min_heat = preset_mode == PRESET_AWAY
             if self._ac.get_minimum_heat() != (is_min_heat):
                 tg.create_task(self._ac.set_minimum_heat(is_min_heat))
 
