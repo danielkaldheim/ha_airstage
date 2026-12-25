@@ -1,0 +1,51 @@
+{
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "conf_turn_on_before_set_temp": "Piztu gailua tenperatura ezarri aurretik"
+        }
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "details": {
+        "data": {
+          "local": "Lokala",
+          "cloud": "Hodeia",
+          "select_polling_desc": "DESC 1",
+          "username": "Erabiltzaile-izena",
+          "password": "Pasahitza",
+          "country": "Herrialdea",
+          "device_id": "Gailuaren IDa",
+          "ip_address": "IP helbidea",
+          "conf_use_https": "Erabili HTTPS gailuarekin konektatzeko"
+        }
+      },
+      "user": {
+        "data": {
+          "device_id": "Gailuaren IDa",
+          "ip_address": "IP helbidea",
+          "conf_use_https": "Erabili HTTPS gailuarekin konektatzeko",
+          "conf_turn_on_before_set_temp": "Piztu gailua tenperatura ezarri aurretik"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "ip_address": "IP helbidea",
+          "conf_use_https": "Erabili HTTPS gailuarekin konektatzeko"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Konexioak huts egin du",
+      "invalid_auth": "Autentifikazio baliogabea",
+      "unknown": "Ustekabeko errorea"
+    },
+    "abort": {
+      "already_configured": "Gailua dagoeneko konfiguratuta dago",
+      "not_a_fujitsu_airstage": "Gailua ez da Fujitsu Airstage bat"
+    }
+  }
+}
