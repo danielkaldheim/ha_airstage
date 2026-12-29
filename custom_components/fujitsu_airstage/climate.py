@@ -222,9 +222,16 @@ class AirstageAC(AirstageAcEntity, ClimateEntity):
 
         if new_hvac_mode is not None and new_hvac_mode != self.hvac_mode:
             # TODO: come up with multi-set option through pyairstage
-            await self._ac.set_operation_mode(HA_STATE_TO_FUJITSU[new_hvac_mode])
+            await self.async_set_hvac_mode(new_hvac_mode)
 
-        if self.hvac_mode != HVACMode.FAN_ONLY:
+        if self.hvac_mode == HVACMode.OFF:
+            # pyairstage rejects this while off, but the unit accepts it
+            await self.instance.api.set_parameter(
+                self.ac_key,
+                constants.ACParameter.TARGET_TEMPERATURE,
+                round(kwargs[ATTR_TEMPERATURE] * 2) * 5,
+            )
+        elif self.hvac_mode != HVACMode.FAN_ONLY:
             await self._ac.set_target_temperature(kwargs.get(ATTR_TEMPERATURE))
 
     @property
