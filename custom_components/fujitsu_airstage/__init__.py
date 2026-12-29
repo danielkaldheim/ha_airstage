@@ -18,7 +18,7 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from pyairstage.airstageApi import ApiCloud, ApiError, ApiLocal
+from pyairstage.airstageApi import ApiCloud, ApiError
 
 from .const import (
     AIRSTAGE_LOCAL_RETRY,
@@ -29,6 +29,7 @@ from .const import (
     CONF_USE_HTTPS,
     DOMAIN,
 )
+from .local_api import OptimisticApiLocal
 from .models import AirstageData
 
 _LOGGER = logging.getLogger(__name__)
@@ -89,7 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         device_id = entry.data[CONF_DEVICE_ID]
         device_ip = entry.data[CONF_IP_ADDRESS]
         use_https = entry.data.get(CONF_USE_HTTPS, False)
-        apiLocal = ApiLocal(
+        apiLocal = OptimisticApiLocal(
             session=async_get_clientsession(hass),
             retry=AIRSTAGE_LOCAL_RETRY,
             timeout_seconds=AIRSTAGE_LOCAL_TIMEOUT_SECONDS,
@@ -126,6 +127,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             update_method=async_get,
             update_interval=timedelta(seconds=AIRSTAGE_SYNC_LOCAL_INTERVAL),
         )
+        apiLocal.on_change = coordinator.async_set_updated_data
 
         await coordinator.async_config_entry_first_refresh()
 
